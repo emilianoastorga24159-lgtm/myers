@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de áreas</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e8eef5;
+            text-align: center;
+            padding: 30px;
+        }
+
+        form {
+            background: white;
+            padding: 25px;
+            max-width: 350px;
+            margin: auto;
+            border-radius: 12px;
+        }
+
+        input, select, button {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background: #123b65;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Calculadora de áreas</h1>
+
+    <form id="formulario">
+
+        <h2>Selecciona una figura</h2>
+
+        <select id="figura">
+            <option value="cuadrado">Cuadrado</option>
+            <option value="rectangulo">Rectángulo</option>
+            <option value="triangulo">Triángulo</option>
+            <option value="circulo">Círculo</option>
+        </select>
+
+        <input type="number" id="medida1"
+        placeholder="Base o lado o radio" step="any" min="0" required>
+
+        <input type="number" id="medida2"
+        placeholder="Altura (solo rectángulo o triángulo)"
+        step="any" min="0">
+
+        <button type="submit">Calcular área</button>
+
+    </form>
+
+    <script>
+
+        document.getElementById("formulario")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let figura = document.getElementById("figura").value;
+
+            let medida1 = parseFloat(
+                document.getElementById("medida1").value
+            );
+
+            let medida2 = parseFloat(
+                document.getElementById("medida2").value
+            );
+
+            let area;
+
+            if (medida1 <= 0 ||
+                (figura !== "cuadrado" &&
+                 figura !== "circulo" &&
+                 (!Number.isFinite(medida2) || medida2 <= 0))) {
+
+                alert("Introduce medidas válidas.");
+                return;
+            }
+
+            switch(figura) {
+
+                case "cuadrado":
+                    area = medida1 * medida1;
+                    break;
+
+                case "rectangulo":
+                    area = medida1 * medida2;
+                    break;
+
+                case "triangulo":
+                    area = (medida1 * medida2) / 2;
+                    break;
+
+                case "circulo":
+                    area = Math.PI * medida1 * medida1;
+                    break;
+            }
+
+            alert("El área de la figura es: " +
+                  area.toFixed(2) + " unidades cuadradas");
+
+        });
+
+    </script>
+
+</body>
+</html>
